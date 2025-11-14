@@ -2,6 +2,23 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure Firebase
+
+**IMPORTANT:** This app requires Firebase environment variables to be set up.
+
+See **[FIREBASE_SETUP.md](./FIREBASE_SETUP.md)** for detailed instructions on:
+- Getting your Firebase config values
+- Setting up local development (`.env.local`)
+- Configuring Vercel deployment environment variables
+
+### 3. Run Development Server
+
 First, run the development server:
 
 ```bash
