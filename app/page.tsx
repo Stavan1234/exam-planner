@@ -8,12 +8,32 @@ import CountdownModal from './components/CountdownModal';
 import Login from './components/Login';
 import { loadSyllabusFromCloud, saveSyllabusToCloud, loadCountdownDate, saveCountdownDate } from "../firebase/api";
 
+interface Syllabus {
+  subjects: Array<{
+    id: string;
+    name: string;
+    modules: Array<{
+      id: string;
+      title: string;
+      hours: number;
+      priority: string;
+      topics: Array<{
+        id: string;
+        title: string;
+        done: boolean;
+        difficulty: string;
+        practice: number;
+      }>;
+    }>;
+  }>;
+}
+
 export default function Home() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [syllabus, setSyllabus] = useState(null);
+  const [syllabus, setSyllabus] = useState<Syllabus | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [firebaseError, setFirebaseError] = useState(null);
-  const [countdownDate, setCountdownDate] = useState(null);
+  const [firebaseError, setFirebaseError] = useState<string | null>(null);
+  const [countdownDate, setCountdownDate] = useState<string | null>(null);
   const [isCountdownModalOpen, setIsCountdownModalOpen] = useState(false);
 
   // Check authentication on mount
@@ -76,7 +96,7 @@ export default function Home() {
           console.log('📚 Subject names:', firebaseData.subjects.map(s => s.name || s.id));
           setSyllabus(firebaseData);
         }
-      } catch (error) {
+      } catch (error: any) {
         console.error('Error loading from Firebase:', error);
         console.log('Falling back to local sample data due to error');
         
@@ -109,7 +129,7 @@ export default function Home() {
     setIsLoading(true);
   };
 
-  const handleSaveCountdownDate = useCallback(async (date) => {
+  const handleSaveCountdownDate = useCallback(async (date: string) => {
     try {
       await saveCountdownDate(date);
       setCountdownDate(date);
@@ -120,7 +140,7 @@ export default function Home() {
     }
   }, []);
 
-  const findTopic = useCallback((subjectId, moduleId, topicId) => {
+  const findTopic = useCallback((subjectId: string, moduleId: string, topicId: string) => {
     if (!syllabus) return null;
     const subject = syllabus.subjects.find(s => s.id === subjectId);
     if (!subject) return null;
@@ -129,7 +149,7 @@ export default function Home() {
     return moduleItem.topics.find(t => t.id === topicId);
   }, [syllabus]);
 
-  const updateSyllabus = useCallback((updater) => {
+  const updateSyllabus = useCallback((updater: (syllabus: Syllabus) => void) => {
     setSyllabus(prev => {
       if (!prev) return prev;
       const newSyllabus = JSON.parse(JSON.stringify(prev));
@@ -142,7 +162,7 @@ export default function Home() {
     });
   }, []);
 
-  const handleToggleModuleDone = useCallback((subjectId, moduleId) => {
+  const handleToggleModuleDone = useCallback((subjectId: string, moduleId: string) => {
     updateSyllabus((syllabusData) => {
       const subject = syllabusData.subjects.find(s => s.id === subjectId);
       if (!subject) return;
@@ -156,7 +176,7 @@ export default function Home() {
     });
   }, [updateSyllabus]);
 
-  const handleToggleTopicDone = useCallback((subjectId, moduleId, topicId) => {
+  const handleToggleTopicDone = useCallback((subjectId: string, moduleId: string, topicId: string) => {
     updateSyllabus(() => {
       const topic = findTopic(subjectId, moduleId, topicId);
       if (topic) {
@@ -165,7 +185,7 @@ export default function Home() {
     });
   }, [updateSyllabus, findTopic]);
 
-  const handleUpdateTopicPractice = useCallback((subjectId, moduleId, topicId, delta) => {
+  const handleUpdateTopicPractice = useCallback((subjectId: string, moduleId: string, topicId: string, delta: number) => {
     updateSyllabus(() => {
       const topic = findTopic(subjectId, moduleId, topicId);
       if (topic) {
@@ -174,7 +194,7 @@ export default function Home() {
     });
   }, [updateSyllabus, findTopic]);
 
-  const handleUpdateModulePriority = useCallback((subjectId, moduleId) => {
+  const handleUpdateModulePriority = useCallback((subjectId: string, moduleId: string) => {
     updateSyllabus((syllabusData) => {
       const subject = syllabusData.subjects.find(s => s.id === subjectId);
       if (!subject) return;
@@ -189,7 +209,7 @@ export default function Home() {
     });
   }, [updateSyllabus]);
 
-  const handleUpdateTopicDifficulty = useCallback((subjectId, moduleId, topicId) => {
+  const handleUpdateTopicDifficulty = useCallback((subjectId: string, moduleId: string, topicId: string) => {
     updateSyllabus(() => {
       const topic = findTopic(subjectId, moduleId, topicId);
       if (topic) {
@@ -203,12 +223,12 @@ export default function Home() {
   }, [updateSyllabus, findTopic]);
 
   // Create handlers for each subject
-  const createSubjectHandlers = (subjectId) => ({
-    onToggleModuleDone: (moduleId) => handleToggleModuleDone(subjectId, moduleId),
-    onToggleTopicDone: (moduleId, topicId) => handleToggleTopicDone(subjectId, moduleId, topicId),
-    onUpdateTopicPractice: (moduleId, topicId, delta) => handleUpdateTopicPractice(subjectId, moduleId, topicId, delta),
-    onUpdateModulePriority: (moduleId) => handleUpdateModulePriority(subjectId, moduleId),
-    onUpdateTopicDifficulty: (moduleId, topicId) => handleUpdateTopicDifficulty(subjectId, moduleId, topicId)
+  const createSubjectHandlers = (subjectId: string) => ({
+    onToggleModuleDone: (moduleId: string) => handleToggleModuleDone(subjectId, moduleId),
+    onToggleTopicDone: (moduleId: string, topicId: string) => handleToggleTopicDone(subjectId, moduleId, topicId),
+    onUpdateTopicPractice: (moduleId: string, topicId: string, delta: number) => handleUpdateTopicPractice(subjectId, moduleId, topicId, delta),
+    onUpdateModulePriority: (moduleId: string) => handleUpdateModulePriority(subjectId, moduleId),
+    onUpdateTopicDifficulty: (moduleId: string, topicId: string) => handleUpdateTopicDifficulty(subjectId, moduleId, topicId)
   });
 
   // Show login if not authenticated
