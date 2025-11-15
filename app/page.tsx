@@ -8,6 +8,7 @@ import CountdownModal from './components/CountdownModal';
 import Login from './components/Login';
 import { loadSyllabusFromCloud, saveSyllabusToCloud, loadCountdownDate, saveCountdownDate } from "../firebase/api";
 
+
 interface Syllabus {
   subjects: Array<{
     id: string;
@@ -155,7 +156,7 @@ export default function Home() {
       const newSyllabus = JSON.parse(JSON.stringify(prev));
       updater(newSyllabus);
       // Save to Firebase after update
-      saveSyllabusToCloud(newSyllabus).catch(error => {
+      saveSyllabusToCloud(newSyllabus).catch((error: any) => {
         console.error('Error saving to Firebase:', error);
       });
       return newSyllabus;
@@ -231,7 +232,7 @@ export default function Home() {
     onUpdateTopicDifficulty: (moduleId: string, topicId: string) => handleUpdateTopicDifficulty(subjectId, moduleId, topicId)
   });
 
-  // Show login if not authenticated
+  // Show login if not authenticated (this will be the initial render on server)
   if (!isAuthenticated) {
     return <Login onLogin={handleLogin} />;
   }
