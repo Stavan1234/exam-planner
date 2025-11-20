@@ -141,14 +141,14 @@ export default function Home() {
     }
   }, []);
 
-  const findTopic = useCallback((subjectId: string, moduleId: string, topicId: string) => {
-    if (!syllabus) return null;
-    const subject = syllabus.subjects.find(s => s.id === subjectId);
+const findTopic = useCallback((data: Syllabus | null, subjectId: string, moduleId: string, topicId: string) => {
+    if (!data) return null;
+    const subject = data.subjects.find(s => s.id === subjectId);
     if (!subject) return null;
     const moduleItem = subject.modules.find(m => m.id === moduleId);
     if (!moduleItem) return null;
     return moduleItem.topics.find(t => t.id === topicId);
-  }, [syllabus]);
+  }, []);
 
   const updateSyllabus = useCallback((updater: (syllabus: Syllabus) => void) => {
     setSyllabus(prev => {
@@ -178,8 +178,8 @@ export default function Home() {
   }, [updateSyllabus]);
 
   const handleToggleTopicDone = useCallback((subjectId: string, moduleId: string, topicId: string) => {
-    updateSyllabus(() => {
-      const topic = findTopic(subjectId, moduleId, topicId);
+    updateSyllabus((syllabusData) => {
+      const topic = findTopic(syllabusData, subjectId, moduleId, topicId);
       if (topic) {
         topic.done = !topic.done;
       }
@@ -187,8 +187,8 @@ export default function Home() {
   }, [updateSyllabus, findTopic]);
 
   const handleUpdateTopicPractice = useCallback((subjectId: string, moduleId: string, topicId: string, delta: number) => {
-    updateSyllabus(() => {
-      const topic = findTopic(subjectId, moduleId, topicId);
+    updateSyllabus((syllabusData) => {
+      const topic = findTopic(syllabusData, subjectId, moduleId, topicId);
       if (topic) {
         topic.practice = Math.max(0, topic.practice + delta);
       }
@@ -211,8 +211,8 @@ export default function Home() {
   }, [updateSyllabus]);
 
   const handleUpdateTopicDifficulty = useCallback((subjectId: string, moduleId: string, topicId: string) => {
-    updateSyllabus(() => {
-      const topic = findTopic(subjectId, moduleId, topicId);
+    updateSyllabus((syllabusData) => {
+      const topic = findTopic(syllabusData, subjectId, moduleId, topicId);
       if (topic) {
         // Cycle through: easy -> normal -> hard -> easy
         const difficulties = ['easy', 'normal', 'hard'];
