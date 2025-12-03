@@ -1,53 +1,158 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 Exam Planner – Study Tracker with Syllabus Breakdown & Countdown Timer
 
-## Getting Started
+A simple and effective **exam preparation planner** built with **Next.js**, designed to help me track syllabus completion, practice cycles, topic difficulty, and stay aware of upcoming exams through a live countdown timer. The goal of this project is to create a clean, minimal, and practical tool that supports focused and disciplined study habits.
 
-### 1. Install Dependencies
+---
+
+## 🚀 Features
+
+### ✅ **1. Real-Time Exam Countdown**
+A prominent countdown widget (Days · Hours · Minutes · Seconds) that keeps the exam date visible at all times, helping maintain urgency and planning discipline.
+
+### ✅ **2. Subject → Module → Topic Structure**
+Fully structured syllabus breakdown:
+- Each **Subject** contains multiple **Modules**
+- Each **Module** contains several **Topics**
+- Clean UI for drilling down into details
+
+### ✅ **3. Topic-Level Tracking**
+Each topic includes:
+- ✔️ Completion checkbox  
+- 🎯 Difficulty tag (easy / normal / hard)  
+- 🔁 Practice counter (+ / –)  
+This allows fine-grained progress tracking beyond just “done / not done.”
+
+### ✅ **4. Module Priority**
+Mark modules as:
+- Low  
+- Medium  
+- High  
+This helps organize what to study first.
+
+### ✅ **5. Cloud Sync with Firebase Firestore**
+All syllabus progress, priorities, practice counts, and exam date are stored securely in Firestore so your data persists across devices.
+
+### ✅ **6. Clean, Dark-Mode UI**
+Uses Tailwind CSS + custom components for a focused and clutter-free studying experience. The black theme helps reduce eye strain.
+
+### ✅ **7. Simple Access Lock**
+A basic password gate prevents accidental edits or unauthorized access to your planner.
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- Next.js (App Router)
+- React
+- Tailwind CSS
+
+**Backend / Cloud**
+- Firebase Firestore
+- Firebase SDK
+- Environment-based config (.env.local)
+
+**Other**
+- Custom hooks and utilities for syllabus transforms
+- Modular component-based architecture
+- Stateless UI + server-side Firestore sync
+
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/678a40ac-8dca-4f7f-86bb-89e7e8eea9ea" width="45%" />
+  <img src="https://github.com/user-attachments/assets/c1aeab57-416c-4ffe-88c0-0c547df68648" width="45%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d32ff26f-5c78-474d-9c19-5d8ef37002f3" width="80%" />
+</p>
+
+
+---
+
+## 🗂️ Project Structure (Simplified)
+
+```
+
+/app
+/exam-planner
+page.jsx
+/components
+ModuleCard.jsx
+SubjectCard.jsx
+TopicRow.jsx
+/firebase
+api.js
+config.js
+/utils
+transformSyllabusData.js
+public/
+styles/
+
+````
+
+---
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/your-username/exam-planner.git
+cd exam-planner
+````
+
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configure Firebase
+### 3. Configure Firebase
 
-**IMPORTANT:** This app requires Firebase environment variables to be set up.
+Create a `.env.local` file:
 
-See **[FIREBASE_SETUP.md](./FIREBASE_SETUP.md)** for detailed instructions on:
-- Getting your Firebase config values
-- Setting up local development (`.env.local`)
-- Configuring Vercel deployment environment variables
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=xxxx
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=xxxx
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=xxxx
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=xxxx
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=xxxx
+NEXT_PUBLIC_FIREBASE_APP_ID=xxxx
+```
 
-### 3. Run Development Server
-
-First, run the development server:
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the project at:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Use the configured password to access the planner.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🎯 Purpose of the Project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+I built this project mainly for myself—to track my syllabus in a simple way and stay consistent during exams. None of the existing apps fit how I study, so I created my own tool. While it started as a personal productivity project, it also became a good way to practice real development using Next.js and Firestore.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📌 Future Improvements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* Multiple exam profiles
+* Export progress as PDF
+* Email reminders
+* Light mode toggle
+* Drag-and-drop topic reordering
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
